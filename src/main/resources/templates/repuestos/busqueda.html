@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Repuestos · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('repuestos')}"></aside>
+<main>
+    <a class="boton boton-secundario boton-volver" th:href="@{/repuestos}">Volver a repuestos</a>
+    <h1>Buscar repuestos compatibles</h1>
+    <form th:action="@{/repuestos/buscar}" method="get">
+        <label for="modeloId">Modelo</label>
+        <select id="modeloId" name="modeloId" required>
+            <option value="">Selecciona un modelo</option>
+            <option th:each="modelo : ${modelos}" th:value="${modelo.id}"
+                    th:selected="${modelo.id == modeloId}"
+                    th:text="|${modelo.marca} ${modelo.nombre}|"></option>
+        </select>
+        <button type="submit">Buscar</button>
+    </form>
+    <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
+    <section th:if="${resultados != null}">
+        <p th:if="${resultados.empty}" role="status">No hay repuestos compatibles con este modelo.</p>
+        <div class="tabla" th:unless="${resultados.empty}">
+            <table>
+                <thead><tr><th>Repuesto</th><th>EAN</th><th>Precio (COP)</th><th>Stock</th></tr></thead>
+                <tbody>
+                <tr th:each="repuesto : ${resultados}">
+                    <td><a th:href="@{/repuestos/{id}(id=${repuesto.id})}" th:text="${repuesto.nombre}"></a></td>
+                    <td th:text="${repuesto.ean}"></td>
+                    <td th:text="${repuesto.precio}"></td>
+                    <td th:text="${repuesto.stock}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

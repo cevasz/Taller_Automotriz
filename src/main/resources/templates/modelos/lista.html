@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modelos · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+    <script th:src="@{/js/detalle-modal.js}" defer></script>
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('modelos')}"></aside>
+<main class="listado">
+    <header class="acciones">
+        <h1>Modelos</h1>
+        <form th:action="@{/logout}" method="post">
+            <button class="boton-secundario" type="submit">Cerrar sesión</button>
+        </form>
+    </header>
+    <div class="acciones listado-herramientas" th:if="${esAdmin}">
+        <a class="boton" th:href="@{/modelos/nuevo}">Nuevo modelo</a>
+    </div>
+    <p th:if="${mensaje}" th:text="${mensaje}" role="status"></p>
+    <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
+    <p th:if="${modelos.empty}">No hay modelos registrados.</p>
+    <div class="tabla" th:unless="${modelos.empty}">
+        <table>
+            <thead><tr><th scope="col">Marca</th><th scope="col">Modelo</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="modelo : ${modelos}">
+                <td class="dato-principal" th:text="${modelo.marca}"></td>
+                <td th:text="${modelo.nombre}"></td>
+                <td>
+                    <span class="estado-registro" th:classappend="${modelo.activo ? 'estado-activo' : ''}"
+                          th:text="${modelo.activo ? 'Activo' : 'Dado de baja'}"></span>
+                </td>
+                <td>
+                    <div class="acciones acciones-fila">
+                        <a class="boton boton-detalle" data-detalle-modal th:href="@{/modelos/{id}(id=${modelo.id})}">Detalle</a>
+                        <a class="boton boton-secundario" th:if="${esAdmin}" th:href="@{/modelos/{id}/editar(id=${modelo.id})}">Editar</a>
+                        <form th:if="${esAdmin and modelo.activo}"
+                              th:action="@{/modelos/{id}/baja(id=${modelo.id})}" method="post">
+                            <button class="boton-riesgo" type="submit" data-confirmar="¿Deseas dar de baja este registro?">Dar de baja</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vehículos · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('vehiculos')}"></aside>
+<main class="compacto">
+    <a class="boton boton-secundario boton-volver" th:href="@{/vehiculos}">Volver a vehículos</a>
+    <h1 th:text="${idEdicion == null ? 'Nuevo vehículo' : 'Editar vehículo'}"></h1>
+    <form th:action="${idEdicion == null} ? @{/vehiculos} : @{/vehiculos/{id}/editar(id=${idEdicion})}"
+          th:object="${vehiculo}" method="post">
+        <label for="placa">Placa</label>
+        <input th:field="*{placa}" placeholder="ABC-123" required>
+        <p class="error" th:if="${#fields.hasErrors('placa')}" th:errors="*{placa}" role="alert"></p>
+
+        <label for="colorPlaca">Color de placa</label>
+        <select th:field="*{colorPlaca}" required>
+            <option value="">Selecciona un color</option>
+            <option th:each="color : ${colores}" th:value="${color}" th:text="${color}"></option>
+        </select>
+        <p class="error" th:if="${#fields.hasErrors('colorPlaca')}" th:errors="*{colorPlaca}" role="alert"></p>
+
+        <label for="modeloId">Modelo</label>
+        <select th:field="*{modeloId}" required>
+            <option value="">Selecciona un modelo</option>
+            <option th:each="modelo : ${modelos}" th:value="${modelo.id}"
+                    th:text="|${modelo.marca} ${modelo.nombre}${modelo.activo ? '' : ' (dado de baja)'}|"></option>
+        </select>
+        <p class="error" th:if="${#fields.hasErrors('modeloId')}" th:errors="*{modeloId}" role="alert"></p>
+
+        <label for="nombreDueno">Nombre del dueño</label>
+        <input th:field="*{nombreDueno}" maxlength="60" required>
+        <p class="error" th:if="${#fields.hasErrors('nombreDueno')}" th:errors="*{nombreDueno}" role="alert"></p>
+
+        <label for="documentoDueno">Documento del dueño</label>
+        <input th:field="*{documentoDueno}" maxlength="20" required>
+        <p class="error" th:if="${#fields.hasErrors('documentoDueno')}" th:errors="*{documentoDueno}" role="alert"></p>
+
+        <label for="telefonoDueno">Teléfono del dueño</label>
+        <input th:field="*{telefonoDueno}" type="tel" maxlength="20" required>
+        <p class="error" th:if="${#fields.hasErrors('telefonoDueno')}" th:errors="*{telefonoDueno}" role="alert"></p>
+        <button type="submit">Guardar vehículo</button>
+    </form>
+</main>
+</body>
+</html>

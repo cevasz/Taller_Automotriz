@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vehículos · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+    <script th:src="@{/js/detalle-modal.js}" defer></script>
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('vehiculos')}"></aside>
+<main class="listado">
+    <header class="acciones">
+        <h1>Vehículos</h1>
+        <form th:action="@{/logout}" method="post">
+            <button class="boton-secundario" type="submit">Cerrar sesión</button>
+        </form>
+    </header>
+    <div class="acciones listado-herramientas">
+        <a class="boton boton-secundario" th:href="@{/vehiculos/buscar}">Buscar modelo por placa</a>
+        <a class="boton" th:if="${esAdmin}" th:href="@{/vehiculos/nuevo}">Nuevo vehículo</a>
+    </div>
+    <p th:if="${mensaje}" th:text="${mensaje}" role="status"></p>
+    <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
+    <p th:if="${vehiculos.empty}">No hay vehículos registrados.</p>
+    <div class="tabla" th:unless="${vehiculos.empty}">
+        <table>
+            <thead><tr><th scope="col">Placa</th><th scope="col">Modelo</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="vehiculo : ${vehiculos}">
+                <td class="dato-principal" th:text="${vehiculo.placa}"></td>
+                <td th:text="|${vehiculo.modelo.marca} ${vehiculo.modelo.nombre}|"></td>
+                <td>
+                    <span class="estado-registro" th:classappend="${vehiculo.activo ? 'estado-activo' : ''}"
+                          th:text="${vehiculo.activo ? 'Activo' : 'Dado de baja'}"></span>
+                </td>
+                <td>
+                    <div class="acciones acciones-fila">
+                        <a class="boton boton-detalle" data-detalle-modal th:href="@{/vehiculos/{id}(id=${vehiculo.id})}">Detalle</a>
+                        <a class="boton boton-secundario" th:if="${esAdmin}" th:href="@{/vehiculos/{id}/editar(id=${vehiculo.id})}">Editar</a>
+                        <form th:if="${esAdmin and vehiculo.activo}"
+                              th:action="@{/vehiculos/{id}/baja(id=${vehiculo.id})}" method="post">
+                            <button class="boton-riesgo" type="submit" data-confirmar="¿Deseas dar de baja este registro?">Dar de baja</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

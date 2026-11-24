@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vehículos · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('vehiculos')}"></aside>
+<main class="compacto">
+    <a class="boton boton-secundario boton-volver" th:href="@{/vehiculos}">Volver a vehículos</a>
+    <h1>Buscar modelo por placa</h1>
+    <form th:action="@{/vehiculos/buscar}" method="get">
+        <label for="placa">Placa del vehículo</label>
+        <input id="placa" name="placa" th:value="${placa}" placeholder="ABC-123" required>
+        <button type="submit">Buscar</button>
+    </form>
+    <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
+    <dl th:if="${resultado}">
+        <dt>Modelo</dt>
+        <dd th:text="${resultado.modelo.nombre}"></dd>
+        <dt>Marca</dt>
+        <dd th:text="${resultado.modelo.marca}"></dd>
+        <dt>Color de placa</dt>
+        <dd th:text="${resultado.colorPlaca}"></dd>
+    </dl>
+</main>
+</body>
+</html>

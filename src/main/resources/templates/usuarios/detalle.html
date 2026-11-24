@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Usuarios · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('usuarios')}"></aside>
+<main class="compacto ficha-detalle">
+    <a class="boton boton-secundario boton-volver" th:href="@{/usuarios}">Volver al listado</a>
+    <h1>Detalle de la cuenta</h1>
+    <p th:if="${mensaje}" th:text="${mensaje}" role="status"></p>
+    <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
+    <dl>
+        <dt>Nombre</dt><dd th:text="|${usuario.nombres} ${usuario.apellido}|"></dd>
+        <dt>Correo</dt><dd th:text="${usuario.gmail}"></dd>
+        <dt>Rol</dt><dd th:text="${usuario.rol.nombre}"></dd>
+        <dt>Estado</dt><dd th:text="${usuario.activo ? 'Activa' : 'Dada de baja'}"></dd>
+        <dt>Teléfono</dt><dd th:text="${usuario.telefono}"></dd>
+    </dl>
+    <p><a class="boton boton-secundario" th:href="@{/usuarios/{id}/editar(id=${usuario.id})}">Editar</a></p>
+</main>
+</body>
+</html>

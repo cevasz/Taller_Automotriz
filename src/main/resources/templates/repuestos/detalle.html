@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Repuestos · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('repuestos')}"></aside>
+<main class="compacto ficha-detalle">
+    <a class="boton boton-secundario boton-volver" th:href="@{/repuestos}">Volver a repuestos</a>
+    <h1 th:text="${repuesto.nombre}"></h1>
+    <dl>
+        <dt>EAN</dt><dd th:text="${repuesto.ean}"></dd>
+        <dt>Precio (COP)</dt><dd th:text="${repuesto.precio}"></dd>
+        <dt>Stock</dt><dd th:text="${repuesto.stock}"></dd>
+        <dt>Descripción</dt><dd th:text="${repuesto.descripcion ?: 'Sin descripción'}"></dd>
+        <dt>Referencia de imagen</dt><dd th:text="${repuesto.imagen ?: 'Sin imagen'}"></dd>
+        <dt>Estado</dt><dd th:text="${repuesto.activo ? 'Activo' : 'Dado de baja'}"></dd>
+    </dl>
+    <h2>Modelos compatibles</h2>
+    <ul>
+        <li th:each="modelo : ${repuesto.modelos}" th:text="|${modelo.marca} ${modelo.nombre}|"></li>
+    </ul>
+    <a class="boton boton-secundario" th:if="${esAdmin}" th:href="@{/repuestos/{id}/editar(id=${repuesto.id})}">Editar repuesto</a>
+</main>
+</body>
+</html>

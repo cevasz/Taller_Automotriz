@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reparaciones · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+    <script th:src="@{/js/detalle-modal.js}" defer></script>
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('reparaciones')}"></aside>
+<main class="listado">
+    <header class="acciones">
+        <h1>Reparaciones</h1>
+        <form th:action="@{/logout}" method="post"><button class="boton-secundario" type="submit">Cerrar sesión</button></form>
+    </header>
+    <div class="acciones listado-herramientas">
+        <a class="boton" th:href="@{/reparaciones/nuevo}">Nueva reparación</a>
+    </div>
+    <p th:if="${mensaje}" th:text="${mensaje}" role="status"></p>
+    <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
+    <p th:if="${reparaciones.empty}">No hay registros para mostrar.</p>
+    <div class="tabla" th:unless="${reparaciones.empty}">
+        <table>
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Placa</th><th scope="col">Tipo</th><th scope="col">Mecánico</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="reparacion : ${reparaciones}">
+                <td th:text="${reparacion.fecha}"></td>
+                <td class="dato-principal" th:text="${reparacion.vehiculo.placa}"></td>
+                <td th:text="${reparacion.tipo}"></td>
+                <td th:text="|${reparacion.mecanico.nombres} ${reparacion.mecanico.apellido}|"></td>
+                <td th:switch="${reparacion.estado.name()}">
+                    <span th:case="'EN_PROCESO'" class="estado-registro estado-pendiente">En proceso</span>
+                    <span th:case="'TERMINADO'" class="estado-registro estado-activo">Terminada</span>
+                    <span th:case="'CANCELADO'" class="estado-registro">Cancelada</span>
+                </td>
+                <td>
+                    <div class="acciones acciones-fila">
+                        <a class="boton boton-detalle" data-detalle-modal th:href="@{/reparaciones/{id}(id=${reparacion.id})}">Detalle</a>
+                        <a class="boton boton-secundario" th:href="@{/reparaciones/{id}/editar(id=${reparacion.id})}">Editar</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

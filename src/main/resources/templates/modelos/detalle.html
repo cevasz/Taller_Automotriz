@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle del modelo · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('modelos')}"></aside>
+<main class="compacto ficha-detalle">
+    <a class="boton boton-secundario boton-volver" th:href="@{/modelos}">Volver a modelos</a>
+    <h1 th:text="${modelo.nombre}"></h1>
+    <dl>
+        <dt>Marca</dt>
+        <dd th:text="${modelo.marca}"></dd>
+        <dt>Estado</dt>
+        <dd th:text="${modelo.activo ? 'Activo' : 'Dado de baja'}"></dd>
+    </dl>
+    <a class="boton boton-secundario" th:if="${esAdmin}" th:href="@{/modelos/{id}/editar(id=${modelo.id})}">Editar modelo</a>
+</main>
+</body>
+</html>

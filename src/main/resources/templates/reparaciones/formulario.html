@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reparaciones · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('reparaciones')}"></aside>
+<main class="compacto">
+    <a class="boton boton-secundario boton-volver" th:href="@{/reparaciones}">Volver al listado</a>
+    <h1 th:text="${idEdicion == null ? 'Nueva reparación' : 'Editar registro'}"></h1>
+    <form th:action="${idEdicion == null} ? @{/reparaciones} : @{/reparaciones/{id}/editar(id=${idEdicion})}"
+          th:object="${reparacion}" method="post">
+        <div th:if="${esAdmin}">
+            <label for="mecanicoId">Mecánico responsable</label>
+            <select th:field="*{mecanicoId}" required>
+                <option value="">Selecciona el mecánico</option>
+                <option th:each="mecanico : ${mecanicos}" th:value="${mecanico.id}"
+                        th:text="|${mecanico.nombres} ${mecanico.apellido}|"></option>
+            </select>
+            <p class="error" th:if="${#fields.hasErrors('mecanicoId')}" th:errors="*{mecanicoId}" role="alert"></p>
+        </div>
+        <label for="fecha">Fecha</label>
+        <input th:field="*{fecha}" type="date" required>
+        <p class="error" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}" role="alert"></p>
+        <label for="tipo">Tipo</label>
+        <select th:field="*{tipo}" required>
+            <option value="">Selecciona el tipo</option>
+            <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo}"></option>
+        </select>
+        <p class="error" th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}" role="alert"></p>
+        <label for="vehiculoId">Vehículo</label>
+        <select th:field="*{vehiculoId}" required>
+            <option value="">Selecciona el vehículo</option>
+            <option th:each="vehiculo : ${vehiculos}" th:value="${vehiculo.id}"
+                    th:text="|${vehiculo.placa} · ${vehiculo.modelo.marca} ${vehiculo.modelo.nombre}|"></option>
+        </select>
+        <p class="error" th:if="${#fields.hasErrors('vehiculoId')}" th:errors="*{vehiculoId}" role="alert"></p>
+        <label for="observaciones">Observaciones</label>
+        <textarea th:field="*{observaciones}" maxlength="255" rows="4"></textarea>
+        <p class="error" th:if="${#fields.hasErrors('observaciones')}" th:errors="*{observaciones}" role="alert"></p>
+        <button type="submit">Guardar</button>
+    </form>
+</main>
+</body>
+</html>

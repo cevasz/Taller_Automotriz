@@ -1,0 +1,86 @@
+// =====================================================================
+// MODELO DE DATOS PARA dbdiagram.io
+// Proyecto Integrador · Taller de reparación automotriz
+// Desarrollo Empresarial · USTA Tunja · 2026-2
+//
+// Copie y pegue este contenido en https://dbdiagram.io (New Diagram)
+// y expórtelo como imagen para el informe/avance.
+// Límite de entidades: 4 de negocio (modelos, vehiculos, repuestos,
+// reparaciones). roles/usuarios son tablas de seguridad y
+// repuestos_modelos es la tabla intermedia: ninguna cuenta en el límite.
+// =====================================================================
+
+Project Taller_automotriz {
+  database_type: 'PostgreSQL'
+  Note: 'Sistema de gestión para un taller de reparación automotriz'
+}
+
+Table roles {
+  id_rol bigint [pk, increment]
+  nombre_rol varchar(20) [not null, unique]
+  Note: 'Tabla de seguridad (no cuenta en el límite de entidades)'
+}
+
+Table usuarios {
+  id_usuario bigint [pk, increment]
+  nombres varchar(60) [not null]
+  apellido varchar(60) [not null]
+  telefono varchar(20) [not null]
+  gmail varchar(100) [not null, unique]
+  clave varchar(60) [not null, note: 'Hash BCrypt (RN-12)']
+  estado_usuario boolean [not null, note: 'Baja lógica (RN-11)']
+  id_rol bigint [not null, ref: > roles.id_rol]
+  Note: 'Tabla de seguridad: administradores y mecánicos (RN-10)'
+}
+
+Table modelos {
+  id_modelo bigint [pk, increment]
+  nombre_modelo varchar(60) [not null]
+  marca varchar(60) [not null]
+  estado_modelo boolean [not null, note: 'Baja lógica (RN-11)']
+  indexes {
+    (marca, nombre_modelo) [unique, note: 'RN-04: combinación única']
+  }
+}
+
+Table vehiculos {
+  id_vehiculo bigint [pk, increment]
+  placa varchar(7) [not null, unique, note: 'RN-01: formato ABC-123, única']
+  color_placa varchar(10) [not null, note: 'RN-02: AMARILLA o BLANCA']
+  nombre_dueno varchar(60) [not null]
+  documento_dueno varchar(20) [not null]
+  telefono_dueno varchar(20) [not null]
+  estado_vehiculo boolean [not null, note: 'Baja lógica (RN-11)']
+  id_modelo bigint [not null, ref: > modelos.id_modelo]
+  Note: 'RN-03: el dueño son atributos del vehículo, no una tabla aparte'
+}
+
+Table repuestos {
+  id_repuesto bigint [pk, increment]
+  nombre varchar(100) [not null]
+  descripcion varchar(255)
+  precio numeric(12,2) [not null, note: 'Pesos colombianos, > 0 (RN-06)']
+  ean varchar(13) [not null, unique, note: 'RN-05: exactamente 13 dígitos']
+  stock integer [not null, note: '>= 0 (RN-06)']
+  imagen varchar(200)
+  estado_repuesto boolean [not null, note: 'Baja lógica (RN-11)']
+}
+
+Table repuestos_modelos {
+  id_repuesto bigint [not null, ref: > repuestos.id_repuesto]
+  id_modelo bigint [not null, ref: > modelos.id_modelo]
+  indexes {
+    (id_repuesto, id_modelo) [pk]
+  }
+  Note: 'Relación N:M: repuestos compatibles con modelos (RN-07). Tabla intermedia, no cuenta en el límite'
+}
+
+Table reparaciones {
+  id_reparacion bigint [pk, increment]
+  fecha_reparacion date [not null]
+  tipo_reparacion varchar(30) [not null, note: 'RN-09: MANTENIMIENTO_PREVENTIVO, REPARACION_CORRECTIVA, REVISION, OTRO']
+  estado_reparacion varchar(15) [not null, note: 'RN-08: EN_PROCESO, TERMINADO, CANCELADO']
+  observaciones varchar(255)
+  id_vehiculo bigint [not null, ref: > vehiculos.id_vehiculo]
+  id_mecanico bigint [not null, ref: > usuarios.id_usuario, note: 'RN-10: usuario con rol MECANICO']
+}

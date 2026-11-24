@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Repuestos · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+    <script th:src="@{/js/detalle-modal.js}" defer></script>
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('repuestos')}"></aside>
+<main class="listado">
+    <header class="acciones">
+        <h1>Repuestos</h1>
+        <form th:action="@{/logout}" method="post">
+            <button class="boton-secundario" type="submit">Cerrar sesión</button>
+        </form>
+    </header>
+    <div class="acciones listado-herramientas">
+        <a class="boton boton-secundario" th:href="@{/repuestos/buscar}">Buscar repuestos por modelo</a>
+        <a class="boton" th:if="${esAdmin}" th:href="@{/repuestos/nuevo}">Nuevo repuesto</a>
+    </div>
+    <p th:if="${mensaje}" th:text="${mensaje}" role="status"></p>
+    <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
+    <p th:if="${repuestos.empty}">No hay repuestos registrados.</p>
+    <div class="tabla" th:unless="${repuestos.empty}">
+        <table>
+            <thead><tr><th scope="col">Repuesto</th><th scope="col">EAN</th><th scope="col">Precio (COP)</th><th scope="col">Stock</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+            <tbody>
+            <th:block th:each="repuesto : ${repuestos}">
+            <tr th:unless="${repuesto.id == idInventario}" th:id="|repuesto-${repuesto.id}|">
+                <td class="dato-principal" th:text="${repuesto.nombre}"></td>
+                <td th:text="${repuesto.ean}"></td>
+                <td th:text="${repuesto.precio}"></td>
+                <td th:text="${repuesto.stock}"></td>
+                <td>
+                    <span class="estado-registro" th:classappend="${repuesto.activo ? 'estado-activo' : ''}"
+                          th:text="${repuesto.activo ? 'Activo' : 'Dado de baja'}"></span>
+                </td>
+                <td>
+                    <div class="acciones acciones-fila">
+                        <a class="boton boton-detalle" data-detalle-modal th:href="@{/repuestos/{id}(id=${repuesto.id})}">Detalle</a>
+                        <a class="boton boton-secundario" th:if="${esAdmin}" th:href="@{/repuestos/{id}/editar(id=${repuesto.id})}">Editar</a>
+                        <a class="boton boton-secundario" th:if="${esAdmin}"
+                           th:href="@{/repuestos(editar=${repuesto.id})}">Editar inventario</a>
+                        <form th:if="${esAdmin and repuesto.activo}"
+                              th:action="@{/repuestos/{id}/baja(id=${repuesto.id})}" method="post">
+                            <button class="boton-riesgo" type="submit" data-confirmar="¿Deseas dar de baja este registro?">Dar de baja</button>
+                        </form>
+                        <form th:if="${esAdmin and !repuesto.activo}"
+                              th:action="@{/repuestos/{id}/reponer(id=${repuesto.id})}" method="post">
+                            <button class="boton-secundario" type="submit">Reponer</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            <tr th:if="${esAdmin and repuesto.id == idInventario}" th:object="${inventario}"
+                th:id="|repuesto-${repuesto.id}|" class="fila-inventario">
+                <td class="dato-principal" th:text="${repuesto.nombre}"></td>
+                <td th:text="${repuesto.ean}"></td>
+                <td>
+                    <input th:field="*{precio}" type="number" step=".01" min=".01" max="9999999999.99"
+                           form="inventario-fila" aria-label="Precio en pesos" aria-describedby="error-precio" required autofocus>
+                    <p id="error-precio" class="error" th:errors="*{precio}" role="alert"></p>
+                </td>
+                <td>
+                    <input th:field="*{stock}" type="number" step="1" min="0" max="2147483647"
+                           form="inventario-fila" aria-label="Stock" aria-describedby="error-stock" required>
+                    <p id="error-stock" class="error" th:errors="*{stock}" role="alert"></p>
+                </td>
+                <td>
+                    <span class="estado-registro" th:classappend="${repuesto.activo ? 'estado-activo' : ''}"
+                          th:text="${repuesto.activo ? 'Activo' : 'Dado de baja'}"></span>
+                </td>
+                <td>
+                    <form id="inventario-fila" class="acciones"
+                          th:action="@{/repuestos/{id}/inventario(id=${repuesto.id})}" method="post">
+                        <button type="submit">Guardar</button>
+                        <a class="boton boton-secundario" th:href="@{/repuestos} + '#repuesto-' + ${repuesto.id}">Cancelar</a>
+                    </form>
+                </td>
+            </tr>
+            </th:block>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

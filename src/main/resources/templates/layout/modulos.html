@@ -1,0 +1,22 @@
+<aside xmlns:th="http://www.thymeleaf.org" th:fragment="modulos(actual)" class="barra-lateral">
+    <button class="boton-secundario alternar-barra" type="button" aria-expanded="true"
+            aria-controls="menu-modulos" aria-label="Contraer menú" title="Contraer menú">☰</button>
+    <nav id="menu-modulos" aria-label="Módulos">
+        <a th:href="@{/modelos}" th:attr="aria-current=${actual == 'modelos' ? 'page' : null}" aria-label="Modelos" title="Modelos">
+            <span aria-hidden="true">▦</span><span class="nombre-modulo">Modelos</span>
+        </a>
+        <a th:href="@{/vehiculos}" th:attr="aria-current=${actual == 'vehiculos' ? 'page' : null}" aria-label="Vehículos" title="Vehículos">
+            <span aria-hidden="true">🚘</span><span class="nombre-modulo">Vehículos</span>
+        </a>
+        <a th:href="@{/repuestos}" th:attr="aria-current=${actual == 'repuestos' ? 'page' : null}" aria-label="Repuestos" title="Repuestos">
+            <span aria-hidden="true">⚙</span><span class="nombre-modulo">Repuestos</span>
+        </a>
+        <a th:href="@{/reparaciones}" th:attr="aria-current=${actual == 'reparaciones' ? 'page' : null}" aria-label="Reparaciones" title="Reparaciones">
+            <span aria-hidden="true">🔧</span><span class="nombre-modulo">Reparaciones</span>
+        </a>
+        <a th:if="${esAdmin}" th:href="@{/usuarios}" th:attr="aria-current=${actual == 'usuarios' ? 'page' : null}" aria-label="Usuarios" title="Usuarios">
+            <span aria-hidden="true">👤</span><span class="nombre-modulo">Usuarios</span>
+        </a>
+    </nav>
+    <script th:src="@{/js/interacciones-taller.js}" defer></script>
+</aside>

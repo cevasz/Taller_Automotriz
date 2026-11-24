@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Repuestos · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('repuestos')}"></aside>
+<main class="compacto">
+    <a class="boton boton-secundario boton-volver" th:href="@{/repuestos}">Volver a repuestos</a>
+    <h1 th:text="${idEdicion == null ? 'Nuevo repuesto' : 'Editar repuesto'}"></h1>
+    <form th:action="${idEdicion == null} ? @{/repuestos} : @{/repuestos/{id}/editar(id=${idEdicion})}"
+          th:object="${repuesto}" method="post">
+        <label for="nombre">Nombre</label>
+        <input th:field="*{nombre}" maxlength="100" required>
+        <p class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" role="alert"></p>
+
+        <label for="descripcion">Descripción</label>
+        <input th:field="*{descripcion}" maxlength="255">
+        <p class="error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}" role="alert"></p>
+
+        <label for="precio">Precio (COP)</label>
+        <input th:field="*{precio}" type="number" min="0.01" step="0.01" required>
+        <p class="error" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}" role="alert"></p>
+
+        <label for="ean">Código EAN</label>
+        <input th:field="*{ean}" inputmode="numeric" maxlength="13" pattern="[0-9]{13}" required>
+        <p class="error" th:if="${#fields.hasErrors('ean')}" th:errors="*{ean}" role="alert"></p>
+
+        <label for="stock">Stock</label>
+        <input th:field="*{stock}" type="number" min="0" step="1" required>
+        <p class="error" th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}" role="alert"></p>
+
+        <label for="imagen">URL o ruta de imagen</label>
+        <input th:field="*{imagen}" maxlength="200">
+        <p class="error" th:if="${#fields.hasErrors('imagen')}" th:errors="*{imagen}" role="alert"></p>
+
+        <fieldset class="compatibles">
+            <legend>Modelos compatibles</legend>
+            <p th:if="${modelos.empty}">Primero registra un modelo.</p>
+            <label th:each="modelo : ${modelos}">
+                <input type="checkbox" th:field="*{modeloIds}" th:value="${modelo.id}">
+                <span th:text="|${modelo.marca} ${modelo.nombre}${modelo.activo ? '' : ' (dado de baja)'}|"></span>
+            </label>
+            <p class="error" th:if="${#fields.hasErrors('modeloIds')}" th:errors="*{modeloIds}" role="alert"></p>
+        </fieldset>
+        <button type="submit">Guardar repuesto</button>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres_taller
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: taller_automotriz
+      POSTGRES_USER: user_java
+      POSTGRES_PASSWORD: ${TALLER_DB_PASSWORD:?Define TALLER_DB_PASSWORD antes de ejecutar Docker Compose}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pg_taller_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user_java -d taller_automotriz"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pg_taller_data:

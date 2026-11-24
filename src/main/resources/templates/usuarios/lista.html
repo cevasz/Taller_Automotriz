@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Usuarios · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+    <script th:src="@{/js/detalle-modal.js}" defer></script>
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('usuarios')}"></aside>
+<main class="listado">
+    <header class="acciones">
+        <h1>Usuarios</h1>
+        <form th:action="@{/logout}" method="post"><button class="boton-secundario" type="submit">Cerrar sesión</button></form>
+    </header>
+    <div class="acciones listado-herramientas">
+        <a class="boton" th:href="@{/usuarios/nuevo}">Nueva cuenta</a>
+    </div>
+    <p th:if="${mensaje}" th:text="${mensaje}" role="status"></p>
+    <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
+    <p th:if="${usuarios.empty}">No hay registros para mostrar.</p>
+    <div class="tabla" th:unless="${usuarios.empty}">
+        <table>
+            <thead><tr><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Rol</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="usuario : ${usuarios}">
+                <td class="dato-principal" th:text="|${usuario.nombres} ${usuario.apellido}|"></td>
+                <td th:text="${usuario.gmail}"></td>
+                <td th:text="${usuario.rol.nombre}"></td>
+                <td>
+                    <span class="estado-registro" th:classappend="${usuario.activo ? 'estado-activo' : ''}"
+                          th:text="${usuario.activo ? 'Activa' : 'Dada de baja'}"></span>
+                </td>
+                <td>
+                    <div class="acciones acciones-fila">
+                        <a class="boton boton-detalle" data-detalle-modal th:href="@{/usuarios/{id}(id=${usuario.id})}">Detalle</a>
+                        <a class="boton boton-secundario" th:href="@{/usuarios/{id}/editar(id=${usuario.id})}">Editar</a>
+                        <form th:if="${usuario.activo}" th:action="@{/usuarios/{id}/baja(id=${usuario.id})}" method="post">
+                            <button class="boton-riesgo" type="submit" data-confirmar="¿Deseas dar de baja este registro?">Dar de baja</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Usuarios · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+    <script th:src="@{/js/usuario-formulario.js}" defer></script>
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('usuarios')}"></aside>
+<main class="compacto">
+    <a class="boton boton-secundario boton-volver" th:href="@{/usuarios}">Volver al listado</a>
+    <h1 th:text="${idEdicion == null ? 'Nueva cuenta' : 'Editar registro'}"></h1>
+    <form th:action="${idEdicion == null} ? @{/usuarios} : @{/usuarios/{id}/editar(id=${idEdicion})}"
+          th:object="${usuario}" method="post" autocomplete="off" data-validar-usuario>
+        <label for="nombres">Nombres</label>
+        <input th:field="*{nombres}" maxlength="60" required aria-describedby="error-nombres" data-requerido="Escribe los nombres.">
+        <p id="error-nombres" class="error error-campo" aria-live="polite"
+           th:text="${#fields.hasErrors('nombres') ? #strings.listJoin(#fields.errors('nombres'), ' ') : ''}"></p>
+        <label for="apellido">Apellido</label>
+        <input th:field="*{apellido}" maxlength="60" required aria-describedby="error-apellido" data-requerido="Escribe el apellido.">
+        <p id="error-apellido" class="error error-campo" aria-live="polite"
+           th:text="${#fields.hasErrors('apellido') ? #strings.listJoin(#fields.errors('apellido'), ' ') : ''}"></p>
+        <label for="telefono">Teléfono</label>
+        <input th:field="*{telefono}" type="tel" inputmode="tel" maxlength="16" pattern="[+]?[0-9]{7,15}" required aria-describedby="error-telefono" data-requerido="Escribe el teléfono.">
+        <p id="error-telefono" class="error error-campo" aria-live="polite"
+           th:text="${#fields.hasErrors('telefono') ? #strings.listJoin(#fields.errors('telefono'), ' ') : ''}"></p>
+        <label for="gmail">Correo</label>
+        <input th:field="*{gmail}" type="email" autocomplete="off" maxlength="100" required aria-describedby="error-gmail" data-requerido="Escribe el correo.">
+        <p id="error-gmail" class="error error-campo" aria-live="polite"
+           th:text="${#fields.hasErrors('gmail') ? #strings.listJoin(#fields.errors('gmail'), ' ') : ''}"></p>
+        <label for="rolId">Rol</label>
+        <select th:field="*{rolId}" required aria-describedby="error-rolId" data-requerido="Selecciona el rol.">
+            <option value="">Selecciona el rol</option>
+            <option th:each="rol : ${roles}" th:value="${rol.id}" th:text="${rol.nombre}"></option>
+        </select>
+        <p id="error-rolId" class="error error-campo" aria-live="polite"
+           th:text="${#fields.hasErrors('rolId') ? #strings.listJoin(#fields.errors('rolId'), ' ') : ''}"></p>
+        <label for="clave">Contraseña</label>
+        <input id="clave" name="clave" type="password" autocomplete="new-password"
+               minlength="8" maxlength="72" th:required="${idEdicion == null}" th:attr="aria-describedby=${idEdicion == null ? 'error-clave' : 'error-clave ayuda-clave'}" data-requerido="Escribe la contraseña inicial.">
+        <p id="error-clave" class="error error-campo" aria-live="polite"
+           th:text="${#fields.hasErrors('clave') ? #strings.listJoin(#fields.errors('clave'), ' ') : ''}"></p>
+        <p id="ayuda-clave" th:if="${idEdicion != null}">Deja el campo vacío para conservar la contraseña actual.</p>
+        <button type="submit">Guardar</button>
+    </form>
+</main>
+</body>
+</html>

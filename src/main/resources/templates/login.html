@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+</head>
+<body>
+<main class="compacto">
+    <h1>Taller automotriz</h1>
+    <p th:if="${param.error}" class="error" role="alert">Credenciales incorrectas o cuenta inactiva.</p>
+    <p th:if="${param.logout}" role="status">Sesión cerrada.</p>
+    <form th:action="@{/login}" method="post">
+        <label for="username">Correo</label>
+        <input id="username" type="email" name="username" autocomplete="username" required>
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" name="password" autocomplete="current-password" required>
+        <button type="submit">Iniciar sesión</button>
+    </form>
+</main>
+</body>
+</html>

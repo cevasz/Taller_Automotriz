@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reparaciones · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('reparaciones')}"></aside>
+<main class="compacto ficha-detalle">
+    <a class="boton boton-secundario boton-volver" th:href="@{/reparaciones}">Volver al listado</a>
+    <h1>Detalle de la reparación</h1>
+    <p th:if="${mensaje}" th:text="${mensaje}" role="status"></p>
+    <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
+    <dl>
+        <dt>Fecha</dt><dd th:text="${reparacion.fecha}"></dd>
+        <dt>Placa</dt><dd th:text="${reparacion.vehiculo.placa}"></dd>
+        <dt>Tipo</dt><dd th:text="${reparacion.tipo}"></dd>
+        <dt>Mecánico</dt><dd th:text="|${reparacion.mecanico.nombres} ${reparacion.mecanico.apellido}|"></dd>
+        <dt>Estado</dt><dd th:text="${reparacion.estado}"></dd>
+        <dt>Observaciones</dt><dd th:text="${reparacion.observaciones ?: 'Sin observaciones'}"></dd>
+    </dl>
+    <p><a class="boton boton-secundario" th:href="@{/reparaciones/{id}/editar(id=${reparacion.id})}">Editar</a></p>
+    <form class="acciones" th:if="${reparacion.estado.name() == 'EN_PROCESO'}"
+          th:action="@{/reparaciones/{id}/estado(id=${reparacion.id})}" method="post">
+        <button type="submit" name="estado" value="TERMINADO">Marcar como terminada</button>
+        <button class="boton-riesgo" type="submit" name="estado" value="CANCELADO"
+                data-confirmar="¿Deseas cancelar esta reparación?">Cancelar reparación</button>
+    </form>
+</main>
+</body>
+</html>

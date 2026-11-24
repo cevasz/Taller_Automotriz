@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formulario de modelo · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('modelos')}"></aside>
+<main class="compacto">
+    <a class="boton boton-secundario boton-volver" th:href="@{/modelos}">Volver a modelos</a>
+    <h1 th:text="${idEdicion == null ? 'Nuevo modelo' : 'Editar modelo'}"></h1>
+    <form th:action="${idEdicion == null} ? @{/modelos} : @{/modelos/{id}/editar(id=${idEdicion})}"
+          th:object="${modelo}" method="post">
+        <label for="marca">Marca</label>
+        <input th:field="*{marca}" maxlength="60" required>
+        <p class="error" th:if="${#fields.hasErrors('marca')}" th:errors="*{marca}" role="alert"></p>
+        <label for="nombre">Nombre del modelo</label>
+        <input th:field="*{nombre}" maxlength="60" required>
+        <p class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" role="alert"></p>
+        <button type="submit">Guardar modelo</button>
+    </form>
+</main>
+</body>
+</html>

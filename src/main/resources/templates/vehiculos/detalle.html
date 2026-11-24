@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vehículos · Taller automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/taller.css}">
+</head>
+<body>
+<aside th:replace="~{layout/modulos :: modulos('vehiculos')}"></aside>
+<main class="compacto ficha-detalle">
+    <a class="boton boton-secundario boton-volver" th:href="@{/vehiculos}">Volver a vehículos</a>
+    <h1 th:text="${vehiculo.placa}"></h1>
+    <dl>
+        <dt>Modelo</dt>
+        <dd th:text="|${vehiculo.modelo.marca} ${vehiculo.modelo.nombre}|"></dd>
+        <dt>Color de placa</dt>
+        <dd th:text="${vehiculo.colorPlaca}"></dd>
+        <dt>Nombre del dueño</dt>
+        <dd th:text="${vehiculo.nombreDueno}"></dd>
+        <dt>Documento</dt>
+        <dd th:text="${vehiculo.documentoDueno}"></dd>
+        <dt>Teléfono</dt>
+        <dd th:text="${vehiculo.telefonoDueno}"></dd>
+        <dt>Estado</dt>
+        <dd th:text="${vehiculo.activo ? 'Activo' : 'Dado de baja'}"></dd>
+    </dl>
+    <a class="boton boton-secundario" th:if="${esAdmin}" th:href="@{/vehiculos/{id}/editar(id=${vehiculo.id})}">Editar vehículo</a>
+</main>
+</body>
+</html>
