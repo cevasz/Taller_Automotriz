@@ -1,12 +1,14 @@
-# Proyecto Integrador · Taller de reparación automotriz
+# Taller Automotriz
 
-**Desarrollo Empresarial · Ingeniería de Sistemas · USTA Tunja · 2026-2**
+Aplicación web para gestionar repuestos, vehículos y reparaciones en un taller. Proyecto académico de Desarrollo Empresarial, Ingeniería de Sistemas, USTA Tunja (2026-2).
 
-Base de datos `taller_automotriz` para el sistema de gestión de un taller de
-reparación automotriz (modelos, vehículos, repuestos y reparaciones), montada
-con el mismo patrón de los demás proyectos de la materia (biblioteca en el
-puerto 5432 y clínica veterinaria en el 5434): PostgreSQL 16 en Docker,
-usuario `user_java` y scripts SQL ejecutados desde pgAdmin 4.
+**Java, Spring Boot, Spring Security, Thymeleaf y PostgreSQL 16.**
+
+- El administrador gestiona modelos, vehículos, usuarios e inventario.
+- El mecánico consulta inventario y registra reparaciones según sus permisos.
+- Las pruebas unitarias cubren los servicios de modelos y reparaciones.
+
+[Ejecutar la aplicación](#ejecutar-spring-boot) · [Guía de desarrollo](docs/Guia_de_desarrollo.md) · [Diagramas de secuencia](docs/Diagramas_de_secuencia.md)
 
 ## Estructura
 
@@ -36,7 +38,8 @@ Taller_automotriz/
 ## Paso 1 · Levantar PostgreSQL con Docker
 
 ```bash
-cd /home/usuario/Documentos/Universidad/Desarrollo-Empresarial/Taller_automotriz
+git clone https://github.com/cevasz/Taller_Automotriz.git
+cd Taller_Automotriz
 # Define TALLER_DB_PASSWORD como se muestra en «Ejecutar Spring Boot».
 docker compose up -d
 ```
