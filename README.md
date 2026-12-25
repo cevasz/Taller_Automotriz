@@ -8,7 +8,29 @@ Aplicación web para gestionar repuestos, vehículos y reparaciones en un taller
 - El mecánico consulta inventario y registra reparaciones según sus permisos.
 - Las pruebas unitarias cubren los servicios de modelos y reparaciones.
 
-[Ejecutar la aplicación](#ejecutar-spring-boot) · [Guía de desarrollo](docs/Guia_de_desarrollo.md) · [Diagramas de secuencia](docs/Diagramas_de_secuencia.md)
+[Arranque rápido](#arranque-rápido) · [Guía de desarrollo](docs/Guia_de_desarrollo.md) · [Diagramas de secuencia](docs/Diagramas_de_secuencia.md)
+
+## Arranque rápido
+
+Requiere Docker y JDK 17 o superior.
+
+```bash
+git clone https://github.com/cevasz/Taller_Automotriz.git && cd Taller_Automotriz
+cp .env.example .env             # y escribe tu contraseña de PostgreSQL
+docker compose up -d --wait      # base de datos en el puerto 5433
+
+for f in db/01_esquema.sql db/02_datos_iniciales.sql db/03_datos_prueba.sql; do
+  docker compose exec -T postgres psql -q -U user_java -d taller_automotriz < "$f"
+done
+
+set -a; . ./.env; set +a         # la aplicación usa la misma contraseña
+./mvnw spring-boot:run
+```
+
+Abre http://localhost:8080 y entra con `admin.taller@gmail.com` / `Admin123*`
+(datos ficticios de prueba). `01_esquema.sql` **borra y recrea** las tablas: es solo
+para la primera vez. Las secciones siguientes hacen lo mismo paso a paso con
+pgAdmin 4.
 
 ## Estructura
 
@@ -38,10 +60,7 @@ Taller_automotriz/
 ## Paso 1 · Levantar PostgreSQL con Docker
 
 ```bash
-git clone https://github.com/cevasz/Taller_Automotriz.git
-cd Taller_Automotriz
-# Define TALLER_DB_PASSWORD como se muestra en «Ejecutar Spring Boot».
-docker compose up -d
+docker compose up -d   # lee TALLER_DB_PASSWORD de .env
 ```
 
 Verificar que quedó sano (`(healthy)`):
